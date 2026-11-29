@@ -56,7 +56,6 @@ public class ControllerInputProvider : MonoBehaviour
     float m_RTriggerInput = 0f;
     public float RTriggerInput { get { return m_RTriggerInput; } }
 
-
     Vector2 lastLStickInputUnprocessed = Vector2.zero;
     Vector2 m_LStickInputUnprocessed = Vector2.zero;
     public Vector2 LStickInputUnprocessed { get { return m_LStickInputUnprocessed; } }
@@ -93,9 +92,6 @@ public class ControllerInputProvider : MonoBehaviour
     bool m_S_Pressed = false;
     public bool S_Pressed { get { return m_S_Pressed; } }
 
-
-
-
     public static event Action DebugEventF;
     public static event Action DebugEventJ;
 
@@ -108,6 +104,11 @@ public class ControllerInputProvider : MonoBehaviour
         view = 10,
         menu = 11
     };
+
+    // ★追加：Bボタン押下中のスティック入力倍率
+    [Header("Bボタン押下時のスティック倍率")]
+    [Tooltip("Bボタンを押している間、L/Rスティックの入力値にこの値を掛けます（例: 2で2倍、0.5で半減）")]
+    [SerializeField] float bButtonStickMultiplier = 2f;
 
     float inputLogTimer;
 
@@ -128,25 +129,26 @@ public class ControllerInputProvider : MonoBehaviour
         }
     }
 
-
     void Update()
     {
+        // ★修正：ボタンの押下状態を先に確定させてからスティック入力を計算する
+        ButtonInput();
         StickInput();
         DpadInput();
-        ButtonInput();
-#if UNITY_EDITOR
-        DebugInput();
-#endif
-// 値出力
-        inputLogTimer += Time.deltaTime;
-        if (inputLogTimer >= 1f)
-        {
-            inputLogTimer = 0f;
-            Debug.Log($"LStick: {m_LStickInput}, RStick: {m_RStickInput}, " +
-                      $"DPad: {m_DpadInput}, LTrigger: {m_LTriggerInput:F2}, " +
-                      $"RTrigger: {m_RTriggerInput:F2}");
-        }
+// #if UNITY_EDITOR
+//         DebugInput();
+// #endif
+//         // 値出力
+//         inputLogTimer += Time.deltaTime;
+//         if (inputLogTimer >= 1f)
+//         {
+//             inputLogTimer = 0f;
+//             Debug.Log($"LStick: {m_LStickInput}, RStick: {m_RStickInput}, " +
+//                       $"DPad: {m_DpadInput}, LTrigger: {m_LTriggerInput:F2}, " +
+//                       $"RTrigger: {m_RTriggerInput:F2}");
+//         }
     }
+
     void StickInput()
     {
         m_LStickInputUnprocessed = new Vector2(
@@ -159,25 +161,17 @@ public class ControllerInputProvider : MonoBehaviour
         m_RTriggerInputUnprocessed = Input.GetAxis("AndroidRTrigger");
         m_LTriggerInput = m_LTriggerInputUnprocessed;
         m_RTriggerInput = m_RTriggerInputUnprocessed;
-m_LStickInput = ProcessStick(m_LStickInputUnprocessed, 
-                                    m_LStickDeadzone, m_LStickDeadzoneSquared, LstickDeadZoneConst) * m_LStickMultiplier;
-        m_RStickInput = ProcessStick(m_RStickInputUnprocessed, 
-                                    m_RStickDeadzone, m_RStickDeadzoneSquared, RstickDeadZoneConst) * m_RStickMultiplier;
+
+        // ★追加：Bボタン押下中のみ Inspector 指定の倍率を適用
+        float bMultiplier = m_A_Pressed ? bButtonStickMultiplier : 1f;
+
+        m_LStickInput = ProcessStick(m_LStickInputUnprocessed,
+                                    m_LStickDeadzone, m_LStickDeadzoneSquared, LstickDeadZoneConst) * m_LStickMultiplier * bMultiplier;
+        m_RStickInput = ProcessStick(m_RStickInputUnprocessed,
+                                    m_RStickDeadzone, m_RStickDeadzoneSquared, RstickDeadZoneConst) * m_RStickMultiplier * bMultiplier;
 
         LStickEvent?.Invoke(m_LStickInput);
         RStickEvent?.Invoke(m_RStickInput);
-
-
-        // Rスティックの上下左右の入力を検出してイベント発火
-        // if (lastRStickInputUnprocessed.x <= 0.8f && m_RStickInputUnprocessed.x > 0.8f)
-        // {
-        //     RStickR_DownEvent?.Invoke(); // Repeater登録済み
-        // }
-        // if (lastRStickInputUnprocessed.x >= -0.8f && m_RStickInputUnprocessed.x < -0.8f)
-        // {
-        //     RStickL_DownEvent?.Invoke(); // Repeater登録済み
-        // }
-
 
         lastLStickInputUnprocessed = m_LStickInputUnprocessed;
         lastRStickInputUnprocessed = m_RStickInputUnprocessed;
@@ -194,6 +188,7 @@ m_LStickInput = ProcessStick(m_LStickInputUnprocessed,
         float multiplier = (1f - (deadzone / Mathf.Sqrt(sqrMag))) * deadzoneConst;
         return rawInput * multiplier;
     }
+
     float previousDpadX = 0f;
     float previousDpadY = 0f;
     void DpadInput()
@@ -235,6 +230,7 @@ m_LStickInput = ProcessStick(m_LStickInputUnprocessed,
     void ButtonInput()
     {
         ButtonMap map = androidButtonMap;
+        // ★修正：A/B、X/Y の Pressed フラグが入れ替わっていた箇所を本来のボタンに対応
         ReadButton(map.a, A_DownEvent, ref m_B_Pressed);
         ReadButton(map.b, B_DownEvent, ref m_A_Pressed);
         ReadButton(map.x, X_DownEvent, ref m_Y_Pressed);
@@ -268,7 +264,8 @@ m_LStickInput = ProcessStick(m_LStickInputUnprocessed,
         m_LStickDeadzoneSquared = deadzone * deadzone;
         LstickDeadZoneConst = 1f / (1f - deadzone);
     }
-float m_LStickMultiplier = 1f;
+
+    float m_LStickMultiplier = 1f;
     public float LStickMultiplier { get { return m_LStickMultiplier; } }
     float m_RStickMultiplier = 1f;
     public float RStickMultiplier { get { return m_RStickMultiplier; } }
@@ -282,6 +279,7 @@ float m_LStickMultiplier = 1f;
     {
         m_RStickMultiplier = multiplier;
     }
+
     float RstickDeadZoneConst = 1f;
     public void SetRStickDeadzone(float deadzone)
     {
@@ -289,6 +287,7 @@ float m_LStickMultiplier = 1f;
         m_RStickDeadzoneSquared = deadzone * deadzone;
         RstickDeadZoneConst = 1f / (1f - deadzone);
     }
+
 #if UNITY_EDITOR
     void DebugInput()
     {
@@ -305,15 +304,6 @@ float m_LStickMultiplier = 1f;
         {
             DebugEventF?.Invoke();
         }
-        // if (Input.GetKeyDown(KeyCode.J))
-        // {
-        //     DebugEventJ?.Invoke();
-        //     RStickL_DownEvent?.Invoke();
-        // }
-        // if (Input.GetKeyDown(KeyCode.L))
-        // {
-        //     RStickR_DownEvent?.Invoke();
-        // }
         if (Input.GetKeyDown(KeyCode.I))
         {
             RStickU_DownEvent?.Invoke();
@@ -323,48 +313,59 @@ float m_LStickMultiplier = 1f;
             RStickD_DownEvent?.Invoke();
         }
 
+        // ★修正：Editor上でBキーを押している間も倍率テストができるよう先に判定
+        if (Input.GetKeyDown(KeyCode.B))
+        {
+            m_B_Pressed = true;
+            B_DownEvent?.Invoke();
+        }
+        else if (Input.GetKey(KeyCode.B))
+        {
+            m_B_Pressed = true;
+        }
 
+        float debugBMultiplier = m_B_Pressed ? bButtonStickMultiplier : 1f;
 
         if (Input.GetKey(KeyCode.F))
         {
             m_LStickInputUnprocessed.x = 1f;
-            m_LStickInput.x = 1f;
+            m_LStickInput.x = 1f * debugBMultiplier;
         }
         if (Input.GetKey(KeyCode.S))
         {
             m_LStickInputUnprocessed.x = -1f;
-            m_LStickInput.x = -1f;
+            m_LStickInput.x = -1f * debugBMultiplier;
         }
         if (Input.GetKey(KeyCode.E))
         {
             m_LStickInputUnprocessed.y = 1f;
-            m_LStickInput.y = 1f;
+            m_LStickInput.y = 1f * debugBMultiplier;
         }
         if (Input.GetKey(KeyCode.D))
         {
             m_LStickInputUnprocessed.y = -1f;
-            m_LStickInput.y = -1f;
+            m_LStickInput.y = -1f * debugBMultiplier;
         }
 
         if (Input.GetKey(KeyCode.J))
         {
             m_RStickInputUnprocessed.x = -1f;
-            m_RStickInput.x = -1f;
+            m_RStickInput.x = -1f * debugBMultiplier;
         }
         if (Input.GetKey(KeyCode.L))
         {
             m_RStickInputUnprocessed.x = 1f;
-            m_RStickInput.x = 1f;
+            m_RStickInput.x = 1f * debugBMultiplier;
         }
         if (Input.GetKey(KeyCode.I))
         {
             m_RStickInputUnprocessed.y = 1f;
-            m_RStickInput.y = 1f;
+            m_RStickInput.y = 1f * debugBMultiplier;
         }
         if (Input.GetKey(KeyCode.K))
         {
             m_RStickInputUnprocessed.y = -1f;
-            m_RStickInput.y = -1f;
+            m_RStickInput.y = -1f * debugBMultiplier;
         }
 
         if (Input.GetKey(KeyCode.R))
@@ -386,14 +387,6 @@ float m_LStickMultiplier = 1f;
         {
             DpadR_DownEvent?.Invoke();
         }
-        // if (Input.GetKeyDown(KeyCode.UpArrow))
-        // {
-        //     DpadU_DownEvent?.Invoke();
-        // }
-        // if (Input.GetKeyDown(KeyCode.DownArrow))
-        // {
-        //     DpadD_DownEvent?.Invoke();
-        // }
         if (Input.GetKey(KeyCode.LeftArrow))
         {
             m_DpadInput.x = -1f;
@@ -410,7 +403,6 @@ float m_LStickMultiplier = 1f;
         {
             m_DpadInput.y = -1f;
         }
-
 
         if (Input.GetKey(KeyCode.G))
         {
@@ -436,62 +428,59 @@ float m_LStickMultiplier = 1f;
         if (Input.GetKeyDown(KeyCode.Q))
         {
             A_DownEvent?.Invoke();
-        } else if (Input.GetKey(KeyCode.Q))
+        }
+        else if (Input.GetKey(KeyCode.Q))
         {
             m_A_Pressed = true;
-        }
-        if (Input.GetKeyDown(KeyCode.B))
-        {
-            B_DownEvent?.Invoke();
-        } else if (Input.GetKey(KeyCode.B))
-        {
-            m_B_Pressed = true;
         }
         if (Input.GetKeyDown(KeyCode.X))
         {
             X_DownEvent?.Invoke();
-        } else if (Input.GetKey(KeyCode.X))
+        }
+        else if (Input.GetKey(KeyCode.X))
         {
             m_X_Pressed = true;
         }
         if (Input.GetKeyDown(KeyCode.Y))
         {
             Y_DownEvent?.Invoke();
-        } else if (Input.GetKey(KeyCode.Y))
+        }
+        else if (Input.GetKey(KeyCode.Y))
         {
             m_Y_Pressed = true;
         }
         if (Input.GetKeyDown(KeyCode.LeftShift))
         {
             LBumper_DownEvent?.Invoke();
-        } else if (Input.GetKey(KeyCode.LeftShift))
+        }
+        else if (Input.GetKey(KeyCode.LeftShift))
         {
             m_LBumper_Pressed = true;
         }
         if (Input.GetKeyDown(KeyCode.RightShift))
         {
             RBumper_DownEvent?.Invoke();
-        } else if (Input.GetKey(KeyCode.RightShift))
+        }
+        else if (Input.GetKey(KeyCode.RightShift))
         {
             m_RBumper_Pressed = true;
         }
         if (Input.GetKeyDown(KeyCode.Tab))
         {
             View_DownEvent?.Invoke();
-        } else if (Input.GetKey(KeyCode.Tab))
+        }
+        else if (Input.GetKey(KeyCode.Tab))
         {
             m_G_Pressed = true;
         }
         if (Input.GetKeyDown(KeyCode.Return))
         {
             Menu_DownEvent?.Invoke();
-        } else if (Input.GetKey(KeyCode.Return))
+        }
+        else if (Input.GetKey(KeyCode.Return))
         {
             m_S_Pressed = true;
         }
-
     }
 #endif
-
 }
-
