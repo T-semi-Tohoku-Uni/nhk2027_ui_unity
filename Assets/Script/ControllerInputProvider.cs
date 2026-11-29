@@ -159,10 +159,10 @@ public class ControllerInputProvider : MonoBehaviour
         m_RTriggerInputUnprocessed = Input.GetAxis("AndroidRTrigger");
         m_LTriggerInput = m_LTriggerInputUnprocessed;
         m_RTriggerInput = m_RTriggerInputUnprocessed;
-        m_LStickInput = ProcessStick(m_LStickInputUnprocessed, 
-                                    m_LStickDeadzone, m_LStickDeadzoneSquared, LstickDeadZoneConst);
+m_LStickInput = ProcessStick(m_LStickInputUnprocessed, 
+                                    m_LStickDeadzone, m_LStickDeadzoneSquared, LstickDeadZoneConst) * m_LStickMultiplier;
         m_RStickInput = ProcessStick(m_RStickInputUnprocessed, 
-                                    m_RStickDeadzone, m_RStickDeadzoneSquared, RstickDeadZoneConst);
+                                    m_RStickDeadzone, m_RStickDeadzoneSquared, RstickDeadZoneConst) * m_RStickMultiplier;
 
         LStickEvent?.Invoke(m_LStickInput);
         RStickEvent?.Invoke(m_RStickInput);
@@ -267,6 +267,20 @@ public class ControllerInputProvider : MonoBehaviour
         m_LStickDeadzone = deadzone;
         m_LStickDeadzoneSquared = deadzone * deadzone;
         LstickDeadZoneConst = 1f / (1f - deadzone);
+    }
+float m_LStickMultiplier = 1f;
+    public float LStickMultiplier { get { return m_LStickMultiplier; } }
+    float m_RStickMultiplier = 1f;
+    public float RStickMultiplier { get { return m_RStickMultiplier; } }
+
+    public void SetLStickMultiplier(float multiplier)
+    {
+        m_LStickMultiplier = multiplier;
+    }
+
+    public void SetRStickMultiplier(float multiplier)
+    {
+        m_RStickMultiplier = multiplier;
     }
     float RstickDeadZoneConst = 1f;
     public void SetRStickDeadzone(float deadzone)
