@@ -5,16 +5,16 @@ m_ProjectFiles:
     m_ContentTrackingEnabled: 1
     m_ModificationDate:
       serializedVersion: 2
-      ticks: 639316089339651972
-    m_Hash: 1587241224
+      ticks: 639316957826516748
+    m_Hash: 1963157244
   m_LockFileStatus:
     m_FilePath: C:/Users/sdaik/NHK2027_ui_linux/Packages/packages-lock.json
     m_PathExists: 1
     m_ContentTrackingEnabled: 1
     m_ModificationDate:
       serializedVersion: 2
-      ticks: 639316089339892154
-    m_Hash: 3386184979
+      ticks: 639316957826722971
+    m_Hash: 3769358423
 m_EmbeddedPackageManifests:
   m_ManifestsStatus: {}
 m_LocalPackages:
@@ -286,60 +286,6 @@ m_ResolvedPackages:
     path: 
   unityLifecycle:
     version: 1.0.1
-    nextVersion: 
-    recommendedVersion: 
-    isDeprecated: 0
-    deprecationMessage: 
-  isDeprecated: 0
-  deprecationMessage: 
-  fingerprint: 
-- packageId: com.unity.robotics.ros-tcp-connector@https://github.com/Unity-Technologies/ROS-TCP-Connector.git?path=/com.unity.robotics.ros-tcp-connector
-  testable: 0
-  isDirectDependency: 1
-  version: 0.7.0-preview
-  source: 5
-  resolvedPath: C:\Users\sdaik\NHK2027_ui_linux\Library\PackageCache\com.unity.robotics.ros-tcp-connector@c27f00c6cf
-  assetPath: Packages/com.unity.robotics.ros-tcp-connector
-  name: com.unity.robotics.ros-tcp-connector
-  displayName: ROS TCP Connector
-  author:
-    name: 
-    email: 
-    url: 
-  category: 
-  type: 
-  description: Bridge components and message generation allowing Unity to communicate
-    with ROS and ROS2 services
-  status: 0
-  errors: []
-  versions:
-    all: []
-    compatible: []
-    recommended: 
-    deprecated: []
-  dependencies: []
-  resolvedDependencies: []
-  keywords: []
-  registry:
-    id: main
-    name: 
-    url: https://packages.unity.com
-    scopes: []
-    isDefault: 1
-    capabilities: 7
-    configSource: 0
-  hideInEditor: 1
-  isAssetStorePackage: 0
-  datePublishedTicks: 0
-  documentationUrl: 
-  hasRepository: 0
-  repository:
-    type: 
-    url: 
-    revision: 
-    path: 
-  unityLifecycle:
-    version: 
     nextVersion: 
     recommendedVersion: 
     isDeprecated: 0
@@ -871,6 +817,7 @@ m_ResolvedPackages:
     - 1.9.11
     - 1.9.12
     - 1.9.13
+    - 2.0.0-exp.1
     compatible:
     - 1.9.4
     - 1.9.5
