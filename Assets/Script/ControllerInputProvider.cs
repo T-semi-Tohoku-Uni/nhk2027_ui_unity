@@ -42,6 +42,8 @@ public class ControllerInputProvider : MonoBehaviour
     public static event Action Menu_DownEvent;
     public static event Action LStick_DownEvent;
     public static event Action RStick_DownEvent;
+    public static event Action LTrigger_DownEvent;
+    public static event Action RTrigger_DownEvent;
 
     float m_LStickDeadzone = 0f;
     float m_LStickDeadzoneSquared = 0f;
@@ -71,6 +73,10 @@ public class ControllerInputProvider : MonoBehaviour
     public bool LStickPressed { get { return m_LStickPressed; } }
     bool m_RStickPressed = false;
     public bool RStickPressed { get { return m_RStickPressed; } }
+    bool m_LTrigger_Pressed = false;
+    public bool LTrigger_Pressed { get { return m_LTrigger_Pressed; } }
+    bool m_RTrigger_Pressed = false;
+    public bool RTrigger_Pressed { get { return m_RTrigger_Pressed; } }
 
     Vector2 m_DpadInput = Vector2.zero;
     public Vector2 DpadVecInput { get { return m_DpadInput; } }
@@ -157,11 +163,6 @@ public class ControllerInputProvider : MonoBehaviour
         m_RStickInputUnprocessed = new Vector2(
             Input.GetAxis("AndroidRStickX"),
             Input.GetAxis("AndroidRStickY"));
-        m_LTriggerInputUnprocessed = Input.GetAxis("AndroidLTrigger");
-        m_RTriggerInputUnprocessed = Input.GetAxis("AndroidRTrigger");
-        m_LTriggerInput = m_LTriggerInputUnprocessed;
-        m_RTriggerInput = m_RTriggerInputUnprocessed;
-
         // ★追加：Bボタン押下中のみ Inspector 指定の倍率を適用
         float bMultiplier = m_A_Pressed ? bButtonStickMultiplier : 1f;
 
@@ -230,7 +231,15 @@ public class ControllerInputProvider : MonoBehaviour
     void ButtonInput()
     {
         ButtonMap map = androidButtonMap;
-        // ★修正：A/B、X/Y の Pressed フラグが入れ替わっていた箇所を本来のボタンに対応
+        m_LTriggerInputUnprocessed = Input.GetAxis("AndroidLTrigger") > 0.5f ? 1f : 0f;
+        m_RTriggerInputUnprocessed = Input.GetAxis("AndroidRTrigger") > 0.5f ? 1f : 0f;
+        ReadButton(m_LTriggerInputUnprocessed > 0f && !m_LTrigger_Pressed,
+                   m_LTriggerInputUnprocessed > 0f, LTrigger_DownEvent, ref m_LTrigger_Pressed);
+        ReadButton(m_RTriggerInputUnprocessed > 0f && !m_RTrigger_Pressed,
+                   m_RTriggerInputUnprocessed > 0f, RTrigger_DownEvent, ref m_RTrigger_Pressed);
+        m_LTriggerInput = m_LTriggerInputUnprocessed;
+        m_RTriggerInput = m_RTriggerInputUnprocessed;
+
         ReadButton(map.a, A_DownEvent, ref m_B_Pressed);
         ReadButton(map.b, B_DownEvent, ref m_A_Pressed);
         ReadButton(map.x, X_DownEvent, ref m_Y_Pressed);
@@ -246,12 +255,17 @@ public class ControllerInputProvider : MonoBehaviour
     static void ReadButton(int buttonNumber, Action downEvent, ref bool pressed)
     {
         KeyCode key = JoystickButton(buttonNumber);
-        if (Input.GetKeyDown(key))
+        ReadButton(Input.GetKeyDown(key), Input.GetKey(key), downEvent, ref pressed);
+    }
+
+    static void ReadButton(bool isDown, bool isHeld, Action downEvent, ref bool pressed)
+    {
+        if (isDown)
         {
             downEvent?.Invoke();
             pressed = true;
         }
-        else if (!Input.GetKey(key))
+        else if (!isHeld)
         {
             pressed = false;
         }
