@@ -7,20 +7,21 @@ public class PanelMode : MonoBehaviour
     public const int TITLE = 1;
     public const int MENU = 2;
     public const int RESULT = 3;
+    public const int CONTROLLER_STATE = 7;
 
     // 他スクリプトから参照する変数 mode
-    public static int mode = NONE;
+    public static int mode { get; private set; } = NONE;
 
     [Header("このパネルに割り振る定数")]
     [SerializeField] private int panelId = TITLE;
 
     private void OnEnable()
     {
-        mode = panelId;
         if (mode != NONE && mode != panelId)
         {
             Debug.LogWarning($"パネルが重複して表示されています！ 既存ID:{mode} / 新規ID:{panelId}");
         }
+
         mode = panelId;
     }
     

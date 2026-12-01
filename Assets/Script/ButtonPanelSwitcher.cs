@@ -67,12 +67,19 @@ public class ButtonPanelSwitcher : MonoBehaviour
 
     private void UpdatePanels()
     {
+        if (panels == null || panels.Length == 0) return;
+
         for (int i = 0; i < panels.Length; i++)
         {
-            if (panels[i] != null)
+            if (i != currentIndex && panels[i] != null)
             {
-                panels[i].SetActive(i == currentIndex);
+                panels[i].SetActive(false);
             }
+        }
+
+        if (panels[currentIndex] != null)
+        {
+            panels[currentIndex].SetActive(true);
         }
     }
 

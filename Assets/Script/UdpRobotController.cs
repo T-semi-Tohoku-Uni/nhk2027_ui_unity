@@ -81,7 +81,7 @@ public class UdpRobotController : MonoBehaviour
     /// <summary>
     /// 外部のUIボタン等からモードを切り替えるためのメソッド
     /// </summary>
-    public void SetMode(int mode)
+    public void SetMode()
     {
         currentMode = (byte)PanelMode.mode;
     }

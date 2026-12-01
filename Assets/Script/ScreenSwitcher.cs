@@ -135,10 +135,15 @@ public class ScreenSwitcher : MonoBehaviour
 
         for (int i = 0; i < tabs.Count; i++)
         {
-            if (tabs[i].panel != null)
+            if (i != activeIndex && tabs[i].panel != null)
             {
-                tabs[i].panel.SetActive(i == activeIndex);
+                tabs[i].panel.SetActive(false);
             }
+        }
+
+        if (tabs[activeIndex].panel != null)
+        {
+            tabs[activeIndex].panel.SetActive(true);
         }
     }
 
