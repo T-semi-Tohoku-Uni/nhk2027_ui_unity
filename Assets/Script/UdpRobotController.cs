@@ -83,7 +83,7 @@ public class UdpRobotController : MonoBehaviour
     /// </summary>
     public void SetMode(int mode)
     {
-        currentMode = (byte)Mathf.Clamp(mode, 0, 255);
+        currentMode = (byte)PanelMode.mode;
     }
 
     /// <summary>

@@ -69,6 +69,7 @@
     <Compile Include="Assets\Script\ControllerInputProvider.cs" />
     <Compile Include="Assets\Script\MapPinController.cs" />
     <Compile Include="Assets\Script\TeamSwitchController.cs" />
+    <Compile Include="Assets\Script\PanelMode.cs" />
     <Compile Include="Assets\Script\MapModeController.cs" />
     <Compile Include="Assets\Script\Quit.cs" />
     <Compile Include="Assets\Script\DpadSliderController.cs" />

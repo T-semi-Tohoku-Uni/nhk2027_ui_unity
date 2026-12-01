@@ -579,6 +579,7 @@ GameObject:
   m_Component:
   - component: {fileID: 146317226}
   - component: {fileID: 146317225}
+  - component: {fileID: 146317227}
   m_Layer: 5
   m_Name: NormalPanel
   m_TagString: Untagged
@@ -615,6 +616,19 @@ RectTransform:
   m_AnchoredPosition: {x: 97.09998, y: 0}
   m_SizeDelta: {x: -194.20003, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &146317227
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 146317223}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59800740ab0ce7c4287bdde5dbb6dd29, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  panelId: 5
 --- !u!1 &155878355
 GameObject:
   m_ObjectHideFlags: 0
@@ -1568,6 +1582,7 @@ GameObject:
   - component: {fileID: 364289762}
   - component: {fileID: 364289764}
   - component: {fileID: 364289763}
+  - component: {fileID: 364289765}
   m_Layer: 5
   m_Name: SkyPanel
   m_TagString: Untagged
@@ -1633,6 +1648,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 364289761}
   m_CullTransparentMesh: 1
+--- !u!114 &364289765
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 364289761}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59800740ab0ce7c4287bdde5dbb6dd29, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  panelId: 2
 --- !u!1 &386604737
 GameObject:
   m_ObjectHideFlags: 0
@@ -3641,6 +3669,7 @@ GameObject:
   - component: {fileID: 715115890}
   - component: {fileID: 715115891}
   - component: {fileID: 715115892}
+  - component: {fileID: 715115893}
   m_Layer: 5
   m_Name: MapPinAreaPanel
   m_TagString: Untagged
@@ -3769,6 +3798,19 @@ MonoBehaviour:
   buttonBackground: {fileID: 586492549}
   activeColor: {r: 1, g: 0.5, b: 0.5, a: 1}
   inactiveColor: {r: 1, g: 1, b: 1, a: 1}
+--- !u!114 &715115893
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 715115885}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59800740ab0ce7c4287bdde5dbb6dd29, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  panelId: 4
 --- !u!1 &719729335
 GameObject:
   m_ObjectHideFlags: 0
@@ -5548,6 +5590,7 @@ GameObject:
   - component: {fileID: 940892604}
   - component: {fileID: 940892603}
   - component: {fileID: 940892602}
+  - component: {fileID: 940892605}
   m_Layer: 5
   m_Name: MusticaPanel
   m_TagString: Untagged
@@ -5613,6 +5656,19 @@ RectTransform:
   m_AnchoredPosition: {x: 42.005005, y: 68.985}
   m_SizeDelta: {x: -84.01001, y: 137.97}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &940892605
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 940892601}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59800740ab0ce7c4287bdde5dbb6dd29, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  panelId: 3
 --- !u!1 &963194225
 GameObject:
   m_ObjectHideFlags: 0
@@ -5989,6 +6045,7 @@ GameObject:
   - component: {fileID: 1001144672}
   - component: {fileID: 1001144671}
   - component: {fileID: 1001144673}
+  - component: {fileID: 1001144674}
   m_Layer: 5
   m_Name: ControllerStatePanel
   m_TagString: Untagged
@@ -6102,6 +6159,19 @@ MonoBehaviour:
   rStickXYText: {fileID: 1215522768}
   pressedColor: {r: 0, g: 1, b: 0, a: 1}
   triggerPressedThreshold: 0.1
+--- !u!114 &1001144674
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1001144668}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59800740ab0ce7c4287bdde5dbb6dd29, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  panelId: 0
 --- !u!1 &1021477526
 GameObject:
   m_ObjectHideFlags: 0
@@ -8723,6 +8793,7 @@ GameObject:
   - component: {fileID: 1468140164}
   - component: {fileID: 1468140163}
   - component: {fileID: 1468140162}
+  - component: {fileID: 1468140165}
   m_Layer: 5
   m_Name: QuitPanel
   m_TagString: Untagged
@@ -8788,6 +8859,19 @@ RectTransform:
   m_AnchoredPosition: {x: 439, y: 0}
   m_SizeDelta: {x: 515.8999, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1468140165
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1468140161}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59800740ab0ce7c4287bdde5dbb6dd29, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  panelId: 6
 --- !u!1 &1483923602
 GameObject:
   m_ObjectHideFlags: 0
@@ -10163,6 +10247,7 @@ GameObject:
   - component: {fileID: 1774254053}
   - component: {fileID: 1774254055}
   - component: {fileID: 1774254054}
+  - component: {fileID: 1774254056}
   m_Layer: 5
   m_Name: EarthPanel
   m_TagString: Untagged
@@ -10228,6 +10313,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1774254052}
   m_CullTransparentMesh: 1
+--- !u!114 &1774254056
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1774254052}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59800740ab0ce7c4287bdde5dbb6dd29, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  panelId: 1
 --- !u!1 &1800238453
 GameObject:
   m_ObjectHideFlags: 0
