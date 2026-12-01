@@ -7112,8 +7112,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 72e6cda9e67f01044884bd3e408bf3bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  targetIp: 192.168.1.100
-  targetPort: 5000
+  targetIp: 10.229.152.182
+  targetPort: 5005
   sendFrequencyHz: 50
   currentMode: 0
   enableDebugLog: 0
