@@ -129,7 +129,7 @@ public class UdpRobotController : MonoBehaviour
         _sendBuffer[0] = MAGIC_NUMBER;
 
         // [1] モード（1バイト）
-        _sendBuffer[1] = currentMode;
+        _sendBuffer[1] = (byte)PanelMode.mode;
 
         // [2..17] 処理済みスティック入力（-1.5 ～ +1.5 にクランプしてリトルエンディアン格納）
         Vector2 lStick = input.LStickInput;
