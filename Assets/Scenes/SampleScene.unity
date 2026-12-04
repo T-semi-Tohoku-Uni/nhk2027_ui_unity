@@ -8021,7 +8021,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 72e6cda9e67f01044884bd3e408bf3bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  targetIp: 192.168.0.7
+  targetIp: 192.168.0.9
   targetPort: 5005
   sendFrequencyHz: 50
   currentMode: 0
@@ -11541,6 +11541,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   debugText2: {fileID: 0}
   debugText3: {fileID: 0}
+  armsPanel: {fileID: 1101706408}
+  armsLStickMultiplierSlider: {fileID: 1493616798}
+  earthArmSlider: {fileID: 637197077}
+  skyArmSlider: {fileID: 566650500}
+  musticaArmSlider: {fileID: 139278379}
+  controllerStateLStickMultiplierSlider: {fileID: 568226474}
+  controllerStateRStickMultiplierSlider: {fileID: 2093041564}
   androidButtonMap:
     a: 0
     b: 1
@@ -11553,13 +11560,6 @@ MonoBehaviour:
     leftStick: 8
     rightStick: 9
   bButtonStickMultiplier: 0.3
-  armsPanel: {fileID: 1101706408}
-  armsLStickMultiplierSlider: {fileID: 1493616798}
-  earthArmSlider: {fileID: 637197077}
-  skyArmSlider: {fileID: 566650500}
-  musticaArmSlider: {fileID: 139278379}
-  controllerStateLStickMultiplierSlider: {fileID: 568226474}
-  controllerStateRStickMultiplierSlider: {fileID: 2093041564}
 --- !u!4 &1658487676
 Transform:
   m_ObjectHideFlags: 0
