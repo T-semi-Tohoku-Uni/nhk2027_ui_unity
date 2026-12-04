@@ -143,13 +143,14 @@ public class UdpRobotController : MonoBehaviour
 
         // [18] ボタン状態（7個のON/OFFを1バイトのビットフラグに集約）
         byte buttonByte = 0;
-        if (input.LTrigger_Pressed) buttonByte |= (1 << 0); // Bit 0: Ltrigger
+        if (input.B_Pressed) buttonByte |= (1 << 0); // Bit 0: Ltrigger
         if (input.RTrigger_Pressed) buttonByte |= (1 << 1); // Bit 1: Rtrigger
         if (input.LBumper_Pressed)  buttonByte |= (1 << 2); // Bit 2: LBumper
         if (input.RBumper_Pressed)  buttonByte |= (1 << 3); // Bit 3: RBumper
         if (input.LStickPressed)    buttonByte |= (1 << 4); // Bit 4: LstickButton
         if (input.RStickPressed)    buttonByte |= (1 << 5); // Bit 5: RstickButton
         if (input.S_Pressed)        buttonByte |= (1 << 6); // Bit 6: SButton
+        if (input.A_Pressed)        buttonByte |= (1 << 7); // Bit 7: AButton
 
         _sendBuffer[18] = buttonByte;
 
