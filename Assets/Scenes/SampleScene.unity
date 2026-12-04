@@ -11559,7 +11559,7 @@ MonoBehaviour:
     menu: 11
     leftStick: 8
     rightStick: 9
-  bButtonStickMultiplier: 0.3
+  leftTriggerStickMultiplier: 0.3
 --- !u!4 &1658487676
 Transform:
   m_ObjectHideFlags: 0

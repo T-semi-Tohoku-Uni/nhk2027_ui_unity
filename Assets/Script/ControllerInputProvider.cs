@@ -121,10 +121,9 @@ public class ControllerInputProvider : MonoBehaviour
         menu = 11
     };
 
-    // ★追加：Bボタン押下中のスティック入力倍率
-    [Header("Bボタン押下時のスティック倍率")]
-    [Tooltip("Bボタンを押している間、L/Rスティックの入力値にこの値を掛けます（例: 2で2倍、0.5で半減）")]
-    [SerializeField] float bButtonStickMultiplier = 2f;
+    [Header("Lトリガー押下時のスティック倍率")]
+    [Tooltip("Lトリガーを押している間、L/Rスティックの入力値にこの値を掛けます")]
+    [SerializeField] float leftTriggerStickMultiplier = 0.3f;
 
     float inputLogTimer;
 
@@ -174,7 +173,7 @@ public class ControllerInputProvider : MonoBehaviour
             Input.GetAxis("AndroidRStickX"),
             Input.GetAxis("AndroidRStickY"));
 
-        float bMultiplier = m_A_Pressed ? bButtonStickMultiplier : 1f;
+        float triggerMultiplier = m_LTrigger_Pressed ? leftTriggerStickMultiplier : 1f;
         float lStickMultiplier = 1f;
         float rStickMultiplier = 1f;
 
@@ -213,9 +212,9 @@ public class ControllerInputProvider : MonoBehaviour
         }
 
         m_LStickInput = ProcessStick(m_LStickInputUnprocessed,
-                                    m_LStickDeadzone, m_LStickDeadzoneSquared, LstickDeadZoneConst) * lStickMultiplier * bMultiplier;
+                                    m_LStickDeadzone, m_LStickDeadzoneSquared, LstickDeadZoneConst) * lStickMultiplier * triggerMultiplier;
         m_RStickInput = ProcessStick(m_RStickInputUnprocessed,
-                                    m_RStickDeadzone, m_RStickDeadzoneSquared, RstickDeadZoneConst) * rStickMultiplier * bMultiplier;
+                                    m_RStickDeadzone, m_RStickDeadzoneSquared, RstickDeadZoneConst) * rStickMultiplier * triggerMultiplier;
 
         LStickEvent?.Invoke(m_LStickInput);
         RStickEvent?.Invoke(m_RStickInput);
@@ -358,7 +357,7 @@ public class ControllerInputProvider : MonoBehaviour
             RStickD_DownEvent?.Invoke();
         }
 
-        // ★修正：Editor上でBキーを押している間も倍率テストができるよう先に判定
+        // Editor上でBキーを押している間もボタンイベントを発火する
         if (Input.GetKeyDown(KeyCode.B))
         {
             m_B_Pressed = true;
@@ -369,48 +368,48 @@ public class ControllerInputProvider : MonoBehaviour
             m_B_Pressed = true;
         }
 
-        float debugBMultiplier = m_B_Pressed ? bButtonStickMultiplier : 1f;
+        float debugTriggerMultiplier = Input.GetKey(KeyCode.R) ? leftTriggerStickMultiplier : 1f;
 
         if (Input.GetKey(KeyCode.F))
         {
             m_LStickInputUnprocessed.x = 1f;
-            m_LStickInput.x = 1f * debugBMultiplier;
+            m_LStickInput.x = 1f * debugTriggerMultiplier;
         }
         if (Input.GetKey(KeyCode.S))
         {
             m_LStickInputUnprocessed.x = -1f;
-            m_LStickInput.x = -1f * debugBMultiplier;
+            m_LStickInput.x = -1f * debugTriggerMultiplier;
         }
         if (Input.GetKey(KeyCode.E))
         {
             m_LStickInputUnprocessed.y = 1f;
-            m_LStickInput.y = 1f * debugBMultiplier;
+            m_LStickInput.y = 1f * debugTriggerMultiplier;
         }
         if (Input.GetKey(KeyCode.D))
         {
             m_LStickInputUnprocessed.y = -1f;
-            m_LStickInput.y = -1f * debugBMultiplier;
+            m_LStickInput.y = -1f * debugTriggerMultiplier;
         }
 
         if (Input.GetKey(KeyCode.J))
         {
             m_RStickInputUnprocessed.x = -1f;
-            m_RStickInput.x = -1f * debugBMultiplier;
+            m_RStickInput.x = -1f * debugTriggerMultiplier;
         }
         if (Input.GetKey(KeyCode.L))
         {
             m_RStickInputUnprocessed.x = 1f;
-            m_RStickInput.x = 1f * debugBMultiplier;
+            m_RStickInput.x = 1f * debugTriggerMultiplier;
         }
         if (Input.GetKey(KeyCode.I))
         {
             m_RStickInputUnprocessed.y = 1f;
-            m_RStickInput.y = 1f * debugBMultiplier;
+            m_RStickInput.y = 1f * debugTriggerMultiplier;
         }
         if (Input.GetKey(KeyCode.K))
         {
             m_RStickInputUnprocessed.y = -1f;
-            m_RStickInput.y = -1f * debugBMultiplier;
+            m_RStickInput.y = -1f * debugTriggerMultiplier;
         }
 
         if (Input.GetKey(KeyCode.R))
