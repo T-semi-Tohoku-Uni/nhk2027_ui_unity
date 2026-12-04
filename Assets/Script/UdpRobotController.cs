@@ -61,6 +61,7 @@ public class UdpRobotController : MonoBehaviour
 
         targetIp = ip;
         targetPort = port;
+        _sendTimer = 0f;
 
         try
         {
@@ -94,19 +95,19 @@ public class UdpRobotController : MonoBehaviour
         SendFrequencyHz = hz;
     }
 
-    // ControllerInputProvider.Update() で取得した直後の最新入力を扱うため LateUpdate を使用
-    private void LateUpdate()
+    // 一定間隔の物理フレームベースで送信タイミングを制御するため FixedUpdate を使用
+    private void FixedUpdate()
     {
         if (!_isConnected || _udpClient == null) return;
 
         float interval = 1f / Mathf.Max(sendFrequencyHz, 1f);
-        _sendTimer += Time.unscaledDeltaTime;
+        _sendTimer += Time.fixedUnscaledDeltaTime;
 
         if (_sendTimer < interval) return;
 
         // 経過時間を1周期分だけ減算（端数を繰り越して長期的な送信ズレを防止）
         _sendTimer -= interval;
-        // フレーム落ち等で複数周期分たまった場合でもバースト送信を防ぐ
+        // 処理落ち等で複数周期分たまった場合でもバースト送信を防ぐ
         if (_sendTimer >= interval)
         {
             _sendTimer = 0f;
@@ -164,7 +165,7 @@ public class UdpRobotController : MonoBehaviour
         }
     }
 
-    // --- リトルエンディアン書き込み用ヘルパー（GCアロケーション防止） ---
+    // --- リトルエンディアン書き込み用ヘルパー ---
     private static void WriteFloatLittleEndian(byte[] buffer, int offset, float value)
     {
         uint intVal = BitConverter.ToUInt32(BitConverter.GetBytes(value), 0);
