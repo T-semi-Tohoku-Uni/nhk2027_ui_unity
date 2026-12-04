@@ -1,6 +1,7 @@
 using UnityEngine;
 using System;
 using System.Collections.Generic;
+using UnityEngine.UI;
 
 public class ControllerInputProvider : MonoBehaviour
 {
@@ -104,6 +105,15 @@ public class ControllerInputProvider : MonoBehaviour
     [SerializeField] TMPro.TextMeshProUGUI debugText2;
     [SerializeField] TMPro.TextMeshProUGUI debugText3;
 
+    [Header("スティック倍率スライダー")]
+    [SerializeField] private GameObject armsPanel;
+    [SerializeField] private Slider armsLStickMultiplierSlider;
+    [SerializeField] private Slider earthArmSlider;
+    [SerializeField] private Slider skyArmSlider;
+    [SerializeField] private Slider musticaArmSlider;
+    [SerializeField] private Slider controllerStateLStickMultiplierSlider;
+    [SerializeField] private Slider controllerStateRStickMultiplierSlider;
+
     [Header("Android joystick button numbers (Unity JoystickButtonN)")]
     [SerializeField] ButtonMap androidButtonMap = new ButtonMap
     {
@@ -163,13 +173,49 @@ public class ControllerInputProvider : MonoBehaviour
         m_RStickInputUnprocessed = new Vector2(
             Input.GetAxis("AndroidRStickX"),
             Input.GetAxis("AndroidRStickY"));
-        // ★追加：Bボタン押下中のみ Inspector 指定の倍率を適用
+
         float bMultiplier = m_A_Pressed ? bButtonStickMultiplier : 1f;
+        float lStickMultiplier = 1f;
+        float rStickMultiplier = 1f;
+
+        if (armsPanel != null && armsPanel.activeInHierarchy)
+        {
+            if (armsLStickMultiplierSlider != null &&
+                armsLStickMultiplierSlider.gameObject.activeInHierarchy)
+            {
+                lStickMultiplier = armsLStickMultiplierSlider.value;
+            }
+
+            if (earthArmSlider != null && earthArmSlider.gameObject.activeInHierarchy)
+            {
+                rStickMultiplier = earthArmSlider.value;
+            }
+            else if (skyArmSlider != null && skyArmSlider.gameObject.activeInHierarchy)
+            {
+                rStickMultiplier = skyArmSlider.value;
+            }
+            else if (musticaArmSlider != null && musticaArmSlider.gameObject.activeInHierarchy)
+            {
+                rStickMultiplier = musticaArmSlider.value;
+            }
+        }
+        else
+        {
+            if (controllerStateLStickMultiplierSlider != null)
+            {
+                lStickMultiplier = controllerStateLStickMultiplierSlider.value;
+            }
+
+            if (controllerStateRStickMultiplierSlider != null)
+            {
+                rStickMultiplier = controllerStateRStickMultiplierSlider.value;
+            }
+        }
 
         m_LStickInput = ProcessStick(m_LStickInputUnprocessed,
-                                    m_LStickDeadzone, m_LStickDeadzoneSquared, LstickDeadZoneConst) * m_LStickMultiplier * bMultiplier;
+                                    m_LStickDeadzone, m_LStickDeadzoneSquared, LstickDeadZoneConst) * lStickMultiplier * bMultiplier;
         m_RStickInput = ProcessStick(m_RStickInputUnprocessed,
-                                    m_RStickDeadzone, m_RStickDeadzoneSquared, RstickDeadZoneConst) * m_RStickMultiplier * bMultiplier;
+                                    m_RStickDeadzone, m_RStickDeadzoneSquared, RstickDeadZoneConst) * rStickMultiplier * bMultiplier;
 
         LStickEvent?.Invoke(m_LStickInput);
         RStickEvent?.Invoke(m_RStickInput);
@@ -277,21 +323,6 @@ public class ControllerInputProvider : MonoBehaviour
         m_LStickDeadzone = deadzone;
         m_LStickDeadzoneSquared = deadzone * deadzone;
         LstickDeadZoneConst = 1f / (1f - deadzone);
-    }
-
-    float m_LStickMultiplier = 1f;
-    public float LStickMultiplier { get { return m_LStickMultiplier; } }
-    float m_RStickMultiplier = 1f;
-    public float RStickMultiplier { get { return m_RStickMultiplier; } }
-
-    public void SetLStickMultiplier(float multiplier)
-    {
-        m_LStickMultiplier = multiplier;
-    }
-
-    public void SetRStickMultiplier(float multiplier)
-    {
-        m_RStickMultiplier = multiplier;
     }
 
     float RstickDeadZoneConst = 1f;
