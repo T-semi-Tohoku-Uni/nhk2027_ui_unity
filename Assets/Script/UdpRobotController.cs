@@ -1,6 +1,7 @@
 using System;
 using System.Net.Sockets;
 using UnityEngine;
+using TMPro; // ★追加：TextMeshProのInputFieldを扱うために必要
 
 public class UdpRobotController : MonoBehaviour
 {
@@ -13,6 +14,10 @@ public class UdpRobotController : MonoBehaviour
     [Tooltip("通信頻度（Hz：1秒間に送信する回数）※推奨: 50～100Hz")]
     [Range(1f, 200f)]
     [SerializeField] private float sendFrequencyHz = 50f;
+
+    [Header("UI設定")] // ★追加
+    [Tooltip("IPアドレス入力用のInputField (TMP)")]
+    [SerializeField] private TMP_InputField ipInputField;
 
     [Header("ロボット制御設定")]
     [Tooltip("現在の制御モード（1バイト: 0～255）")]
@@ -49,7 +54,34 @@ public class UdpRobotController : MonoBehaviour
         // 0バイト目のマジックナンバーは固定値なので初期化時に書き込み
         _sendBuffer[0] = MAGIC_NUMBER;
 
+        // ★追加：前回スマホで入力したIPがあれば読み込む（なければInspectorの初期値）
+        targetIp = PlayerPrefs.GetString("SavedTargetIp", targetIp);
+
+        // ★追加：InputFieldの初期表示と入力完了時のイベント登録
+        if (ipInputField != null)
+        {
+            ipInputField.text = targetIp;
+            ipInputField.onEndEdit.AddListener(OnIpInputEndEdit);
+        }
+
         Connect(targetIp, targetPort);
+    }
+
+    // ★追加：InputFieldの入力確定時にIPを更新して再接続する
+    private void OnIpInputEndEdit(string newIp)
+    {
+        if (string.IsNullOrWhiteSpace(newIp))
+        {
+            // 空欄で確定された場合は元のIP表示に戻す
+            if (ipInputField != null) ipInputField.text = targetIp;
+            return;
+        }
+
+        string trimmedIp = newIp.Trim();
+        PlayerPrefs.SetString("SavedTargetIp", trimmedIp);
+        PlayerPrefs.Save();
+
+        Connect(trimmedIp, targetPort);
     }
 
     /// <summary>
