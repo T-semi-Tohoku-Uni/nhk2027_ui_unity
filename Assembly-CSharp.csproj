@@ -70,11 +70,11 @@
     <Compile Include="Assets\Script\MapPinController.cs" />
     <Compile Include="Assets\Script\TeamSwitchController.cs" />
     <Compile Include="Assets\Script\PanelMode.cs" />
-    <Compile Include="Assets\Script\MapModeController.cs" />
     <Compile Include="Assets\Script\Quit.cs" />
     <Compile Include="Assets\Script\DpadSliderController.cs" />
     <Compile Include="Assets\Script\SliderValueDisplay.cs" />
     <Compile Include="Assets\Script\InputVisalizer.cs" />
+    <Compile Include="Assets\Script\MapPinPanelCamera.cs" />
     <Compile Include="Assets\Script\MapTouchController.cs" />
     <Compile Include="Assets\Script\ArrowDirection.cs" />
     <Compile Include="Assets\Script\ScreenSwitcher.cs" />
