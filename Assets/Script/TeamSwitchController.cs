@@ -1,64 +1,73 @@
+using System;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
+public enum Team
+{
+    Red,
+    Blue
+}
+
 public class TeamSwitchController : MonoBehaviour
 {
-    [Header("マップ移動")]
-    public MapModeController mapModeController;
-
     [Header("UI設定")]
-    public Button switchButton;
-    public Image buttonBackground;
-    public TMP_Text buttonText;
+    [SerializeField] private Button switchButton;
+    [SerializeField] private Image buttonBackground;
+    [SerializeField] private TMP_Text buttonText;
 
-    public bool isRedTeam = true;
+    [Header("チーム設定")]
+    [SerializeField] private Team currentTeam = Team.Red;
+    [SerializeField] private Color redTeamColor = new Color(1f, 0.5f, 0.5f);
+    [SerializeField] private Color blueTeamColor = new Color(0.5f, 0.5f, 1f);
 
-    void Start()
+    public Team CurrentTeam => currentTeam;
+    public Color CurrentTeamColor =>
+        currentTeam == Team.Red ? redTeamColor : blueTeamColor;
+
+    public event Action<Team> TeamChanged;
+
+    private void OnEnable()
     {
         if (switchButton != null)
-        {
             switchButton.onClick.AddListener(ToggleTeam);
-        }
-
-        if (mapModeController == null)
-        {
-            Debug.LogError("TeamSwitchController: Map Mode Controller is not assigned.", this);
-        }
-        else
-        {
-            mapModeController.SetTeam(isRedTeam);
-        }
 
         UpdateButtonVisual();
     }
 
-    void ToggleTeam()
+    private void OnDisable()
     {
-        isRedTeam = !isRedTeam;
+        if (switchButton != null)
+            switchButton.onClick.RemoveListener(ToggleTeam);
+    }
 
-        if (mapModeController == null)
+    public void SetTeam(Team team)
+    {
+        if (team != Team.Red && team != Team.Blue)
         {
-            Debug.LogError("TeamSwitchController: Map Mode Controller is not assigned.", this);
-        }
-        else
-        {
-            mapModeController.SetTeam(isRedTeam);
+            Debug.LogError($"TeamSwitchController: Invalid team value: {team}", this);
+            return;
         }
 
+        if (currentTeam == team)
+            return;
+
+        currentTeam = team;
         UpdateButtonVisual();
+        TeamChanged?.Invoke(currentTeam);
+    }
+
+    private void ToggleTeam()
+    {
+        SetTeam(currentTeam == Team.Red ? Team.Blue : Team.Red);
     }
 
     private void UpdateButtonVisual()
     {
         if (buttonText != null)
-        {
-            buttonText.text = isRedTeam ? "Team: RED" : "Team: BLUE";
-        }
+            buttonText.text = currentTeam == Team.Red ? "Team: RED" : "Team: BLUE";
 
         if (buttonBackground != null)
-        {
-            buttonBackground.color = isRedTeam ? new Color(1f, 0.5f, 0.5f) : new Color(0.5f, 0.5f, 1f);
-        }
+            buttonBackground.color = CurrentTeamColor;
     }
 }
