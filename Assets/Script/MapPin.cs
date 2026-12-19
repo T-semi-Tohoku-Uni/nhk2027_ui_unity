@@ -6,7 +6,8 @@ using UnityEngine.EventSystems;
 [RequireComponent(typeof(CanvasGroup))]
 public class MapPin : MonoBehaviour, IPointerClickHandler
 {
-    [Header("このピンが担当するフィールド座標 (X, 高さY, 奥行きZ)")]
+    [Header("フィールドのワールド座標 (mm: X, 高さY, 奥行きZ)")]
+    [Tooltip("1ワールド単位 = 1mm。変換せずに設定します。")]
     public Vector3 targetWorldPosition;
 
     [Header("座標計算に使うカメラ（未指定なら Main Camera）")]
