@@ -59,7 +59,7 @@
     <UnityVersion>2022.3.62f3</UnityVersion>
   </PropertyGroup>
   <ItemGroup>
-    <Analyzer Include="C:\Users\sdaik\.vscode\extensions\visualstudiotoolsforunity.vstuc-1.3.2\Analyzers\Microsoft.Unity.Analyzers.dll" />
+    <Analyzer Include="C:\Users\sdaik\.vscode\extensions\visualstudiotoolsforunity.vstuc-1.3.3\Analyzers\Microsoft.Unity.Analyzers.dll" />
     <Analyzer Include="C:\Program Files\Unity\Hub\Editor\2022.3.62f3\Editor\Data\Tools\Unity.SourceGenerators\Unity.SourceGenerators.dll" />
     <Analyzer Include="C:\Program Files\Unity\Hub\Editor\2022.3.62f3\Editor\Data\Tools\Unity.SourceGenerators\Unity.Properties.SourceGenerator.dll" />
   </ItemGroup>
@@ -67,7 +67,6 @@
     <Compile Include="Assets\Script\ButtonPanelSwitcher.cs" />
     <Compile Include="Assets\Script\UdpRobotController.cs" />
     <Compile Include="Assets\Script\ControllerInputProvider.cs" />
-    <Compile Include="Assets\Script\MapPinController.cs" />
     <Compile Include="Assets\Script\TeamSwitchController.cs" />
     <Compile Include="Assets\Script\PanelMode.cs" />
     <Compile Include="Assets\Script\Quit.cs" />
@@ -75,9 +74,8 @@
     <Compile Include="Assets\Script\SliderValueDisplay.cs" />
     <Compile Include="Assets\Script\InputVisalizer.cs" />
     <Compile Include="Assets\Script\MapPinPanelCamera.cs" />
-    <Compile Include="Assets\Script\MapTouchController.cs" />
-    <Compile Include="Assets\Script\ArrowDirection.cs" />
     <Compile Include="Assets\Script\ScreenSwitcher.cs" />
+    <Compile Include="Assets\Script\MapPin.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Assets\TextMesh Pro\Shaders\TMPro.cginc" />
