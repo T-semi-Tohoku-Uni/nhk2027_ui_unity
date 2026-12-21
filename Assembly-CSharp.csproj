@@ -74,6 +74,7 @@
     <Compile Include="Assets\Script\SliderValueDisplay.cs" />
     <Compile Include="Assets\Script\InputVisalizer.cs" />
     <Compile Include="Assets\Script\MapPinPanelCamera.cs" />
+    <Compile Include="Assets\Script\CountdownTimer.cs" />
     <Compile Include="Assets\Script\ScreenSwitcher.cs" />
     <Compile Include="Assets\Script\MapPin.cs" />
   </ItemGroup>
