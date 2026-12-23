@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 using TMPro;
 
 public class CountdownTimer : MonoBehaviour
@@ -6,12 +7,19 @@ public class CountdownTimer : MonoBehaviour
     [Header("設定")]
     [Tooltip("カウントダウンする時間（秒）")]
     [SerializeField, Min(0)] private int timeLimitSeconds = 60;
-    // スライダーで調整したい場合は上の1行を以下に差し替えてください
-    // [SerializeField, Range(0, 600)] private int timeLimitSeconds = 60;
 
     [Header("UI参照")]
     [SerializeField] private TextMeshProUGUI timerText;
-    [SerializeField] private TextMeshProUGUI buttonLabelText;
+    [Tooltip("再生・停止を行うButton本体")]
+    [SerializeField] private Button toggleButton;
+    [Tooltip("再生・停止のアイコン画像を表示するImage UI")]
+    [SerializeField] private Image statusIconImage;
+
+    [Header("アイコン画像（Sprite）")]
+    [SerializeField] private Sprite startSprite;
+    [SerializeField] private Sprite stopSprite;
+    [Tooltip("未設定の場合はStartの画像が使われます")]
+    [SerializeField] private Sprite restartSprite;
 
     private float remainingTime;
     private bool isRunning = false;
@@ -20,7 +28,7 @@ public class CountdownTimer : MonoBehaviour
     {
         remainingTime = timeLimitSeconds;
         UpdateTimerUI();
-        UpdateButtonLabel();
+        UpdateStatusIcon();
     }
 
     // Inspectorの値を変更した瞬間にUI表示をプレビュー更新する
@@ -30,7 +38,7 @@ public class CountdownTimer : MonoBehaviour
         {
             remainingTime = timeLimitSeconds;
             UpdateTimerUI();
-            UpdateButtonLabel();
+            UpdateStatusIcon();
         }
     }
 
@@ -44,7 +52,7 @@ public class CountdownTimer : MonoBehaviour
         {
             remainingTime = 0f;
             isRunning = false;
-            UpdateButtonLabel();
+            UpdateStatusIcon();
             OnTimeUp();
         }
 
@@ -59,7 +67,7 @@ public class CountdownTimer : MonoBehaviour
         }
 
         isRunning = !isRunning;
-        UpdateButtonLabel();
+        UpdateStatusIcon();
     }
 
     public void ResetTimer()
@@ -67,7 +75,7 @@ public class CountdownTimer : MonoBehaviour
         isRunning = false;
         remainingTime = timeLimitSeconds;
         UpdateTimerUI();
-        UpdateButtonLabel();
+        UpdateStatusIcon();
     }
 
     private void UpdateTimerUI()
@@ -79,17 +87,28 @@ public class CountdownTimer : MonoBehaviour
         timerText.text = $"{minutes}:{seconds:00}";
     }
 
-    private void UpdateButtonLabel()
+    private void UpdateStatusIcon()
     {
-        if (buttonLabelText == null) return;
+        if (statusIconImage == null) return;
+
+        Sprite targetSprite;
 
         if (isRunning)
         {
-            buttonLabelText.text = "Stop";
+            targetSprite = stopSprite;
+        }
+        else if (remainingTime <= 0f && restartSprite != null)
+        {
+            targetSprite = restartSprite;
         }
         else
         {
-            buttonLabelText.text = remainingTime <= 0f ? "Restart" : "Start";
+            targetSprite = startSprite;
+        }
+
+        if (targetSprite != null)
+        {
+            statusIconImage.sprite = targetSprite;
         }
     }
 
