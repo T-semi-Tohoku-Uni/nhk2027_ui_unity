@@ -28,8 +28,8 @@ public class UdpRobotController : MonoBehaviour
 
     // マジックナンバー（固定値: 0x4B）
     private const byte MAGIC_NUMBER = 0x4B;
-    // パケット全長（1 + 1 + 4*4 + 1 = 19バイト）
-    private const int PACKET_SIZE = 19;
+    // パケット全長（1 + 1 + 4*4 + 1 = 20バイト）
+    private const int PACKET_SIZE = 20;
 
     private UdpClient _udpClient;
     private readonly byte[] _sendBuffer = new byte[PACKET_SIZE];
@@ -183,7 +183,7 @@ public class UdpRobotController : MonoBehaviour
         if (input.RStickPressed)    buttonByte |= (1 << 5); // Bit 5: RstickButton
         if (input.S_Pressed)        buttonByte |= (1 << 6); // Bit 6: SButton
         if (input.A_Pressed)        buttonByte |= (1 << 7); // Bit 7: AButton
-
+    
         _sendBuffer[18] = buttonByte;
 
         // UDPパケット送信

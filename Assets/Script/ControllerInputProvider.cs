@@ -121,10 +121,6 @@ public class ControllerInputProvider : MonoBehaviour
         menu = 11
     };
 
-    [Header("Lトリガー押下時のスティック倍率")]
-    [Tooltip("Lトリガーを押している間、L/Rスティックの入力値にこの値を掛けます")]
-    [SerializeField] float leftTriggerStickMultiplier = 0.3f;
-
     float inputLogTimer;
 
     static KeyCode JoystickButton(int buttonNumber)
@@ -173,7 +169,6 @@ public class ControllerInputProvider : MonoBehaviour
             Input.GetAxis("AndroidRStickX"),
             Input.GetAxis("AndroidRStickY"));
 
-        float triggerMultiplier = m_LTrigger_Pressed ? leftTriggerStickMultiplier : 1f;
         float lStickMultiplier = 1f;
         float rStickMultiplier = 1f;
 
@@ -212,9 +207,9 @@ public class ControllerInputProvider : MonoBehaviour
         }
 
         m_LStickInput = ProcessStick(m_LStickInputUnprocessed,
-                                    m_LStickDeadzone, m_LStickDeadzoneSquared, LstickDeadZoneConst) * lStickMultiplier * triggerMultiplier;
+                                    m_LStickDeadzone, m_LStickDeadzoneSquared, LstickDeadZoneConst) * lStickMultiplier;
         m_RStickInput = ProcessStick(m_RStickInputUnprocessed,
-                                    m_RStickDeadzone, m_RStickDeadzoneSquared, RstickDeadZoneConst) * rStickMultiplier * triggerMultiplier;
+                                    m_RStickDeadzone, m_RStickDeadzoneSquared, RstickDeadZoneConst) * rStickMultiplier;
 
         LStickEvent?.Invoke(m_LStickInput);
         RStickEvent?.Invoke(m_RStickInput);
@@ -368,48 +363,46 @@ public class ControllerInputProvider : MonoBehaviour
             m_B_Pressed = true;
         }
 
-        float debugTriggerMultiplier = Input.GetKey(KeyCode.R) ? leftTriggerStickMultiplier : 1f;
-
         if (Input.GetKey(KeyCode.F))
         {
             m_LStickInputUnprocessed.x = 1f;
-            m_LStickInput.x = 1f * debugTriggerMultiplier;
+            m_LStickInput.x = 1f;
         }
         if (Input.GetKey(KeyCode.S))
         {
             m_LStickInputUnprocessed.x = -1f;
-            m_LStickInput.x = -1f * debugTriggerMultiplier;
+            m_LStickInput.x = -1f;
         }
         if (Input.GetKey(KeyCode.E))
         {
             m_LStickInputUnprocessed.y = 1f;
-            m_LStickInput.y = 1f * debugTriggerMultiplier;
+            m_LStickInput.y = 1f;
         }
         if (Input.GetKey(KeyCode.D))
         {
             m_LStickInputUnprocessed.y = -1f;
-            m_LStickInput.y = -1f * debugTriggerMultiplier;
+            m_LStickInput.y = -1f;
         }
 
         if (Input.GetKey(KeyCode.J))
         {
             m_RStickInputUnprocessed.x = -1f;
-            m_RStickInput.x = -1f * debugTriggerMultiplier;
+            m_RStickInput.x = -1f;
         }
         if (Input.GetKey(KeyCode.L))
         {
             m_RStickInputUnprocessed.x = 1f;
-            m_RStickInput.x = 1f * debugTriggerMultiplier;
+            m_RStickInput.x = 1f;
         }
         if (Input.GetKey(KeyCode.I))
         {
             m_RStickInputUnprocessed.y = 1f;
-            m_RStickInput.y = 1f * debugTriggerMultiplier;
+            m_RStickInput.y = 1f;
         }
         if (Input.GetKey(KeyCode.K))
         {
             m_RStickInputUnprocessed.y = -1f;
-            m_RStickInput.y = -1f * debugTriggerMultiplier;
+            m_RStickInput.y = -1f;
         }
 
         if (Input.GetKey(KeyCode.R))
