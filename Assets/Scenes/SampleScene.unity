@@ -8037,6 +8037,7 @@ MonoBehaviour:
   targetPort: 5005
   sendFrequencyHz: 50
   ipInputField: {fileID: 1443742995}
+  teamSwitchController: {fileID: 91004397}
   currentMode: 0
   enableDebugLog: 0
 --- !u!1 &1174546356

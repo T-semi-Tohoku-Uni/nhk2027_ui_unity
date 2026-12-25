@@ -18,6 +18,8 @@ public class UdpRobotController : MonoBehaviour
     [Header("UI設定")] // ★追加
     [Tooltip("IPアドレス入力用のInputField (TMP)")]
     [SerializeField] private TMP_InputField ipInputField;
+    [Header("チーム設定")]
+    [SerializeField] private TeamSwitchController teamSwitchController;
 
     [Header("ロボット制御設定")]
     [Tooltip("現在の制御モード（1バイト: 0～255）")]
@@ -28,12 +30,13 @@ public class UdpRobotController : MonoBehaviour
 
     // マジックナンバー（固定値: 0x4B）
     private const byte MAGIC_NUMBER = 0x4B;
-    // パケット全長（1 + 1 + 4*4 + 1 = 20バイト）
-    private const int PACKET_SIZE = 20;
+    // パケット全長（1 + 1 + 4*4 + 1 + 1 + 1 = 21バイト）
+    private const int PACKET_SIZE = 21;
 
     private UdpClient _udpClient;
     private readonly byte[] _sendBuffer = new byte[PACKET_SIZE];
     private bool _isConnected = false;
+    private bool _teamControllerWarningLogged = false;
     private float _sendTimer = 0f;
 
     /// <summary>
@@ -158,6 +161,16 @@ public class UdpRobotController : MonoBehaviour
 
     private void BuildAndSendPacket(ControllerInputProvider input)
     {
+        if (teamSwitchController == null)
+        {
+            if (!_teamControllerWarningLogged)
+            {
+                Debug.LogError("[UdpRobotController] TeamSwitchControllerが設定されていません。", this);
+                _teamControllerWarningLogged = true;
+            }
+            return;
+        }
+
         // [0] マジックナンバー（0x4B）
         _sendBuffer[0] = MAGIC_NUMBER;
 
@@ -175,7 +188,7 @@ public class UdpRobotController : MonoBehaviour
 
         // [18] ボタン状態（7個のON/OFFを1バイトのビットフラグに集約）
         byte buttonByte = 0;
-        if (input.B_Pressed) buttonByte |= (1 << 0); // Bit 0: Ltrigger
+        if (input.B_Pressed) buttonByte |= (1 << 0); // Bit 0: BButton
         if (input.RTrigger_Pressed) buttonByte |= (1 << 1); // Bit 1: Rtrigger
         if (input.LBumper_Pressed)  buttonByte |= (1 << 2); // Bit 2: LBumper
         if (input.RBumper_Pressed)  buttonByte |= (1 << 3); // Bit 3: RBumper
@@ -185,6 +198,12 @@ public class UdpRobotController : MonoBehaviour
         if (input.A_Pressed)        buttonByte |= (1 << 7); // Bit 7: AButton
     
         _sendBuffer[18] = buttonByte;
+
+        // [19] Lトリガー状態（0: OFF、1: ON）
+        _sendBuffer[19] = input.LTrigger_Pressed ? (byte)1 : (byte)0;
+
+        // [20] 現在のチーム（0: 赤、1: 青）
+        _sendBuffer[20] = (byte)teamSwitchController.CurrentTeam;
 
         // UDPパケット送信
         try
