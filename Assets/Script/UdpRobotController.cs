@@ -30,11 +30,12 @@ public class UdpRobotController : MonoBehaviour
 
     // マジックナンバー（固定値: 0x4B）
     private const byte MAGIC_NUMBER = 0x4B;
-    // パケット全長（1 + 1 + 4*4 + 1 + 1 + 1 = 21バイト）
-    private const int PACKET_SIZE = 21;
+    // パケット全長（1 + 2 + 1 + 4*4 + 1 + 1 + 1 = 23バイト）
+    private const int PACKET_SIZE = 23;
 
     private UdpClient _udpClient;
     private readonly byte[] _sendBuffer = new byte[PACKET_SIZE];
+    private ushort _sequenceNumber = 0;
     private bool _isConnected = false;
     private bool _teamControllerWarningLogged = false;
     private float _sendTimer = 0f;
@@ -174,19 +175,27 @@ public class UdpRobotController : MonoBehaviour
         // [0] マジックナンバー（0x4B）
         _sendBuffer[0] = MAGIC_NUMBER;
 
-        // [1] モード（1バイト）
-        _sendBuffer[1] = (byte)PanelMode.mode;
+        // [1..2] シーケンス番号（16-bit、リトルエンディアン）
+        _sendBuffer[1] = (byte)_sequenceNumber;
+        _sendBuffer[2] = (byte)(_sequenceNumber >> 8);
+        unchecked
+        {
+            _sequenceNumber++;
+        }
 
-        // [2..17] 処理済みスティック入力（-1.5 ～ +1.5 にクランプしてリトルエンディアン格納）
+        // [3] モード（1バイト）
+        _sendBuffer[3] = (byte)PanelMode.mode;
+
+        // [4..19] 処理済みスティック入力（-1.5 ～ +1.5 にクランプしてリトルエンディアン格納）
         Vector2 lStick = input.LStickInput;
         Vector2 rStick = input.RStickInput;
 
-        WriteFloatLittleEndian(_sendBuffer, 2,  Mathf.Clamp(lStick.x, -1.5f, 1.5f));
-        WriteFloatLittleEndian(_sendBuffer, 6,  Mathf.Clamp(lStick.y, -1.5f, 1.5f));
-        WriteFloatLittleEndian(_sendBuffer, 10, Mathf.Clamp(rStick.x, -1.5f, 1.5f));
-        WriteFloatLittleEndian(_sendBuffer, 14, Mathf.Clamp(rStick.y, -1.5f, 1.5f));
+        WriteFloatLittleEndian(_sendBuffer, 4,  Mathf.Clamp(lStick.x, -1.5f, 1.5f));
+        WriteFloatLittleEndian(_sendBuffer, 8,  Mathf.Clamp(lStick.y, -1.5f, 1.5f));
+        WriteFloatLittleEndian(_sendBuffer, 12, Mathf.Clamp(rStick.x, -1.5f, 1.5f));
+        WriteFloatLittleEndian(_sendBuffer, 16, Mathf.Clamp(rStick.y, -1.5f, 1.5f));
 
-        // [18] ボタン状態（7個のON/OFFを1バイトのビットフラグに集約）
+        // [20] ボタン状態（7個のON/OFFを1バイトのビットフラグに集約）
         byte buttonByte = 0;
         if (input.B_Pressed) buttonByte |= (1 << 0); // Bit 0: BButton
         if (input.RTrigger_Pressed) buttonByte |= (1 << 1); // Bit 1: Rtrigger
@@ -197,13 +206,13 @@ public class UdpRobotController : MonoBehaviour
         if (input.S_Pressed)        buttonByte |= (1 << 6); // Bit 6: SButton
         if (input.A_Pressed)        buttonByte |= (1 << 7); // Bit 7: AButton
     
-        _sendBuffer[18] = buttonByte;
+        _sendBuffer[20] = buttonByte;
 
-        // [19] Lトリガー状態（0: OFF、1: ON）
-        _sendBuffer[19] = input.LTrigger_Pressed ? (byte)1 : (byte)0;
+        // [21] Lトリガー状態（0: OFF、1: ON）
+        _sendBuffer[21] = input.LTrigger_Pressed ? (byte)1 : (byte)0;
 
-        // [20] 現在のチーム（0: 赤、1: 青）
-        _sendBuffer[20] = (byte)teamSwitchController.CurrentTeam;
+        // [22] 現在のチーム（0: 赤、1: 青）
+        _sendBuffer[22] = (byte)teamSwitchController.CurrentTeam;
 
         // UDPパケット送信
         try
